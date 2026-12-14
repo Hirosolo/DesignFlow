@@ -1,0 +1,14 @@
+{
+  "name": null,
+  "packageManager": null,
+  "framework": null,
+  "devCommand": null,
+  "buildCommand": null,
+  "lintCommand": null,
+  "typecheckCommand": null,
+  "testCommand": null,
+  "previewUrl": null,
+  "protectedPaths": [],
+  "designReferences": [],
+  "maxReviewRounds": 3
+}

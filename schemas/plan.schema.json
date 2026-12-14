@@ -1,0 +1,373 @@
+{
+ "type": "object",
+ "properties": {
+  "workflow": {
+   "type": "string",
+   "enum": [
+    "FULL",
+    "LIGHTWEIGHT",
+    "AUDIT",
+    "ENGINEERING"
+   ]
+  },
+  "workflow_rationale": {
+   "type": "string"
+  },
+  "objectives": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "confirmed_facts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "assumptions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "execution_blockers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "needed_from_user": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "description",
+     "needed_from_user"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "open_questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "knowledge_gaps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "design_contract": {
+   "type": "object",
+   "properties": {
+    "summary": {
+     "type": "string"
+    },
+    "product_intent": {
+     "type": "string"
+    },
+    "ux_architecture": {
+     "type": "string"
+    },
+    "art_direction": {
+     "type": "string"
+    },
+    "specifications": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "constraints": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "out_of_scope": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "flexible_choices": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "documentation_updates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "summary",
+    "product_intent",
+    "ux_architecture",
+    "art_direction",
+    "specifications",
+    "constraints",
+    "out_of_scope",
+    "flexible_choices",
+    "documentation_updates"
+   ],
+   "additionalProperties": false
+  },
+  "criteria": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "requirement": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "MANDATORY",
+       "RECOMMENDED"
+      ]
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "product",
+       "content",
+       "ux",
+       "visual",
+       "responsive",
+       "accessibility",
+       "motion",
+       "performance",
+       "functional",
+       "engineering",
+       "documentation"
+      ]
+     },
+     "verification": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "screenshot",
+        "responsive",
+        "interaction",
+        "keyboard",
+        "axe",
+        "contrast",
+        "reduced_motion",
+        "webgl_fallback",
+        "motion_trace",
+        "lighthouse",
+        "console",
+        "network",
+        "build",
+        "typecheck",
+        "test",
+        "code_review",
+        "documentation"
+       ]
+      }
+     },
+     "applicability": {
+      "type": "string",
+      "enum": [
+       "APPLICABLE",
+       "NOT_APPLICABLE"
+      ]
+     },
+     "not_applicable_reason": {
+      "type": "string"
+     },
+     "baseline_observation": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "requirement",
+     "priority",
+     "category",
+     "verification",
+     "applicability",
+     "not_applicable_reason",
+     "baseline_observation"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "validation_plan": {
+   "type": "object",
+   "properties": {
+    "routes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "viewports": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "desktop",
+       "tablet",
+       "mobile"
+      ]
+     }
+    },
+    "keyboard": {
+     "type": "boolean"
+    },
+    "reduced_motion": {
+     "type": "boolean"
+    },
+    "webgl_fallback": {
+     "type": "boolean"
+    },
+    "motion_trace": {
+     "type": "boolean"
+    },
+    "lighthouse": {
+     "type": "boolean"
+    },
+    "scenarios": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "route": {
+        "type": "string"
+       },
+       "viewport": {
+        "type": "string",
+        "enum": [
+         "desktop",
+         "tablet",
+         "mobile"
+        ]
+       },
+       "reduced_motion": {
+        "type": "boolean"
+       },
+       "description": {
+        "type": "string"
+       },
+       "steps": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "action": {
+           "type": "string",
+           "enum": [
+            "goto",
+            "click",
+            "press",
+            "type",
+            "hover",
+            "focus",
+            "scroll_to",
+            "scroll_by",
+            "scroll_fraction",
+            "wait",
+            "wait_for",
+            "expect_visible",
+            "expect_hidden",
+            "expect_text",
+            "expect_attribute",
+            "expect_focus",
+            "expect_in_viewport",
+            "expect_hash",
+            "screenshot"
+           ]
+          },
+          "selector": {
+           "type": "string"
+          },
+          "value": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "action",
+          "selector",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "route",
+       "viewport",
+       "reduced_motion",
+       "description",
+       "steps"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "routes",
+    "viewports",
+    "keyboard",
+    "reduced_motion",
+    "webgl_fallback",
+    "motion_trace",
+    "lighthouse",
+    "scenarios"
+   ],
+   "additionalProperties": false
+  },
+  "skills_used": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "visual_required": {
+   "type": "boolean"
+  },
+  "motion_required": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "workflow",
+  "workflow_rationale",
+  "objectives",
+  "confirmed_facts",
+  "assumptions",
+  "execution_blockers",
+  "open_questions",
+  "knowledge_gaps",
+  "design_contract",
+  "criteria",
+  "validation_plan",
+  "skills_used",
+  "visual_required",
+  "motion_required"
+ ],
+ "additionalProperties": false
+}

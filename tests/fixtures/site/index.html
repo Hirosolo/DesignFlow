@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixture Cafe</title>
+<style>
+body{margin:0;font:18px/1.5 Georgia,serif;background:#1d1712;color:#f4ead8}
+header{display:flex;gap:24px;padding:20px 5vw}
+a{color:#f4ead8} a:focus-visible,summary:focus-visible{outline:3px solid #ffb347;outline-offset:3px}
+section{min-height:110vh;padding:10vh 5vw;position:relative}
+#hero{min-height:100vh}
+canvas{position:fixed;right:5vw;top:20vh;width:30vw;height:30vw;pointer-events:none}
+.bad-focus:focus{outline:none}
+@media (prefers-reduced-motion: reduce){ .spin{animation:none!important} }
+.spin{animation:spin 4s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
+.fallback{display:none} .no-webgl .fallback{display:block}
+</style></head><body>
+<header><a href="#story">Our story</a><a href="#coffee">Coffees</a><a class="bad-focus" href="#process">Process</a></header>
+<main id="main">
+<section id="hero"><h1>Fixture Cafe <span class="spin">☕</span></h1><p>Coffee between friends.</p><p class="fallback">Static fallback image</p></section>
+<section id="story"><h2>Our story</h2><p>Two friends.</p></section>
+<section id="process"><h2>Process</h2><p>Pick, roast, grind.</p></section>
+<section id="coffee"><h2>Our coffees</h2>
+<details name="roasts" open><summary>First Light</summary><p>Bright.</p></details>
+<details name="roasts"><summary>Low Tide</summary><p>Round.</p></details>
+<button aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true')">More</button>
+</section></main>
+<canvas id="c" width="300" height="300" aria-hidden="true"></canvas>
+<script>
+const c=document.getElementById('c');const gl=c.getContext('webgl');
+if(!gl){document.documentElement.classList.add('no-webgl');}
+else{let t=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function f(){t+=0.02;gl.clearColor(0.5+0.4*Math.sin(t+scrollY/500),0.3,0.2,1);gl.clear(gl.COLOR_BUFFER_BIT);if(!reduce)requestAnimationFrame(f)})();
+window.addEventListener('scroll',()=>{if(reduce){gl.clearColor(0.5+0.4*Math.sin(scrollY/500),0.3,0.2,1);gl.clear(gl.COLOR_BUFFER_BIT)}});}
+</script></body></html>

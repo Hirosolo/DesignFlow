@@ -1,0 +1,15 @@
+# Machine-specific / generated — recreated by install.ps1 or by runs
+.venv/
+browser/node_modules/
+runs/
+worktrees/
+logs/
+backups/
+__pycache__/
+*.pyc
+*.bak
+designflow-runtime.zip
+VERIFICATION-LIVE.md
+
+# Personal settings (copy config.example.json to config.json)
+config.json

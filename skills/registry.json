@@ -1,0 +1,37 @@
+[
+  {
+    "name": "design-taste-frontend",
+    "path": "C:\\Users\\ntaiv\\.codex\\skills\\design-taste-frontend\\SKILL.md",
+    "status": "available",
+    "activation": "conditional",
+    "verification": "requires-content-review",
+    "triggers": "\\b(redesign|new (site|website|landing page|interface)|art direction|visual direction|premium|taste)\\b",
+    "note": "Loaded only when listed in the project runtime.json \"approvedSkills\" AND the request matches \"triggers\". Review the SKILL.md before approving."
+  },
+  {
+    "name": "impeccable",
+    "path": "C:\\Users\\ntaiv\\.codex\\skills\\impeccable\\SKILL.md",
+    "status": "available",
+    "activation": "conditional",
+    "verification": "requires-content-review",
+    "triggers": "\\b(polish|refine|critique|hierarchy|typograph\\w*|spacing|harden)\\b",
+    "note": "Loaded only when listed in the project runtime.json \"approvedSkills\" AND the request matches \"triggers\". Review the SKILL.md before approving."
+  },
+  {
+    "name": "unslop",
+    "path": "C:\\Users\\ntaiv\\.codex\\skills\\unslop\\SKILL.md",
+    "status": "available",
+    "activation": "conditional",
+    "verification": "requires-content-review",
+    "triggers": "\\b(slop|generic|ai[- ]looking|template[- ]looking|bland)\\b",
+    "note": "Loaded only when listed in the project runtime.json \"approvedSkills\" AND the request matches \"triggers\". Review the SKILL.md before approving."
+  },
+  {
+    "name": "improve-animations",
+    "path": null,
+    "status": "not-found",
+    "activation": "disabled",
+    "verification": "not-verified",
+    "note": "Loaded only when listed in the project runtime.json \"approvedSkills\" AND the request matches \"triggers\". Review the SKILL.md before approving."
+  }
+]
